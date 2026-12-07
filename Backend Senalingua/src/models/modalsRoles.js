@@ -22,3 +22,5 @@ const Roles = conexion.define("roles",{
             as: "usuarios"
         })
     }
+
+    module.exports = Roles
