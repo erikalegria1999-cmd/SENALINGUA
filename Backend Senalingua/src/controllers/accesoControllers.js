@@ -20,11 +20,11 @@ class AccesoControllers{
                 mensaje: "El correo ya está registrado"
             })
         }
-        const passwordBcrypt = await bcrypt.hash(password, 10)
+        const passwordBcrypt = await bcrypt.hash(contraseña, 10)
         const respuesta = await Usuarios.create({
             nombre,
             correo,
-            password: passwordBcrypt
+            contraseña: passwordBcrypt
         })
         const token = jwt.sign({
             id: respuesta.id,
@@ -41,8 +41,8 @@ class AccesoControllers{
         })
     }//RegistrarUsuario
     Inicio = async (req, res) => {
-        const { correo, password } = req.body
-        if (!correo || !password) {
+        const { correo, contraseña } = req.body
+        if (!correo || !contraseña) {
             return res.json({
                 mensaje: "Correo y contraseña obligatorios"
             })
@@ -56,8 +56,8 @@ class AccesoControllers{
             })
         }
         const validarPassword = await bcrypt.compare(
-            password,
-            datos.password
+            contraseña,
+            datos.contraseña
         )
         if (!validarPassword) {
             return res.json({
