@@ -1,0 +1,310 @@
+:root {
+    /* Tokens de la familia "auth pastel" de SeñaLingua */
+    --role-text-title: #2c554e;
+    --role-cta-green: #13ab5b;
+    --role-cta-warm: #dc8100;
+    --auth-text-soft: #507f71;
+    --auth-text-label: #469072;
+    --auth-surface: #fcfdfb;
+    --auth-input: #fdfefd;
+    --auth-border: #effef4;
+
+    /* Fondos suaves complementarios y estados */
+    --sl-page-bg: #f4faf7;
+    --sl-error: #dc2626;
+    --sl-success: #13ab5b;
+    }
+
+    * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family:
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Roboto,
+        sans-serif;
+    }
+
+    body {
+    background: linear-gradient(
+        135deg,
+        var(--auth-border) 0%,
+        var(--sl-page-bg) 100%
+    );
+    color: var(--role-text-title);
+    min-height: 100vh;
+    }
+
+    .auth-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    }
+
+    .auth-container {
+    position: relative;
+    width: 900px;
+    max-width: 100%;
+    min-height: 580px;
+    background-color: var(--auth-surface);
+    border: 2px solid var(--auth-border);
+    border-radius: 28px;
+    box-shadow: 0 20px 45px rgba(44, 85, 78, 0.12);
+    overflow: hidden;
+    }
+
+    .auth-form-box {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    width: 50%;
+    transition: all 0.65s cubic-bezier(0.68, -0.25, 0.26, 1.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 40px;
+    overflow-y: auto;
+    }
+
+    .auth-signin-box {
+    left: 0;
+    z-index: 2;
+    }
+
+    .auth-signup-box {
+    left: 0;
+    opacity: 0;
+    z-index: 1;
+    }
+
+    .auth-container.active .auth-signin-box {
+    transform: translateX(100%);
+    opacity: 0;
+    z-index: 1;
+    }
+
+    .auth-container.active .auth-signup-box {
+    transform: translateX(100%);
+    opacity: 1;
+    z-index: 5;
+    }
+
+    .auth-form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    }
+
+    .auth-form h2 {
+    font-size: 1.75rem;
+    color: var(--role-text-title);
+    margin-bottom: 2px;
+    }
+
+    .auth-subtitle {
+    font-size: 0.9rem;
+    color: var(--auth-text-soft);
+    margin-bottom: 6px;
+    }
+
+    .auth-input,
+    .auth-select {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--auth-border);
+    box-shadow: inset 0 0 0 1px rgba(70, 144, 114, 0.22);
+    background-color: var(--auth-input);
+    color: var(--auth-text-label);
+    font-size: 0.92rem;
+    outline: none;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+
+    .auth-input::placeholder {
+    color: var(--auth-text-soft);
+    }
+
+    .auth-input:focus,
+    .auth-select:focus {
+    border-color: var(--role-cta-green);
+    box-shadow: 0 0 0 3px rgba(19, 171, 91, 0.16);
+    }
+
+    .auth-btn {
+    margin-top: 6px;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 10px;
+    background-color: var(--role-cta-green);
+    color: var(--auth-surface);
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition:
+        transform 0.15s ease,
+        opacity 0.2s ease,
+        background-color 0.2s ease;
+    }
+
+    .auth-btn:hover:not(:disabled) {
+    background-color: var(--role-text-title);
+    transform: translateY(-1px);
+    }
+
+    .auth-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    }
+
+    .auth-msg-error {
+    color: var(--sl-error);
+    font-size: 0.86rem;
+    font-weight: 500;
+    }
+
+    .auth-msg-success {
+    color: var(--sl-success);
+    font-size: 0.86rem;
+    font-weight: 500;
+    }
+
+    .auth-overlay-container {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 50%;
+    height: 100%;
+    overflow: hidden;
+    transition: transform 0.65s cubic-bezier(0.68, -0.25, 0.26, 1.25);
+    z-index: 10;
+    }
+
+    .auth-container.active .auth-overlay-container {
+    transform: translateX(-100%);
+    }
+
+    .auth-overlay {
+    position: relative;
+    left: -100%;
+    width: 200%;
+    height: 100%;
+    background: linear-gradient(
+        135deg,
+        var(--role-text-title) 0%,
+        var(--auth-text-label) 58%,
+        var(--role-cta-green) 100%
+    );
+    color: var(--auth-surface);
+    transform: translateX(0);
+    transition: transform 0.65s cubic-bezier(0.68, -0.25, 0.26, 1.25);
+    }
+
+    .auth-container.active .auth-overlay {
+    transform: translateX(50%);
+    }
+
+    .auth-overlay-panel {
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    padding: 0 36px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 14px;
+    }
+
+    .auth-overlay-left {
+    left: 0;
+    }
+
+    .auth-overlay-right {
+    right: 0;
+    }
+
+    .auth-brand-badge {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background-color: var(--role-cta-warm);
+    color: var(--auth-surface);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    }
+
+    .auth-overlay-panel h2 {
+    font-size: 1.8rem;
+    color: var(--auth-surface);
+    }
+
+    .auth-overlay-panel p {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--auth-border);
+    }
+
+    .auth-ghost-btn {
+    margin-top: 6px;
+    padding: 10px 24px;
+    border-radius: 10px;
+    border: 2px solid var(--auth-surface);
+    background: transparent;
+    color: var(--auth-surface);
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+    }
+
+    .auth-ghost-btn:hover {
+    background-color: var(--auth-surface);
+    color: var(--role-text-title);
+    }
+
+    @media (max-width: 768px) {
+    .auth-container {
+        min-height: auto;
+        border-radius: 20px;
+    }
+
+    .auth-form-box,
+    .auth-overlay-container,
+    .auth-overlay,
+    .auth-overlay-panel {
+        position: static;
+        width: 100%;
+        height: auto;
+        left: auto;
+        right: auto;
+        transform: none !important;
+        opacity: 1 !important;
+    }
+
+    .auth-container:not(.active) .auth-signup-box,
+    .auth-container.active .auth-signin-box {
+        display: none;
+    }
+
+    .auth-overlay-panel {
+        padding: 24px 20px;
+    }
+
+    .auth-container:not(.active) .auth-overlay-left,
+    .auth-container.active .auth-overlay-right {
+        display: none;
+    }
+    }

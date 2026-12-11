@@ -1,12 +1,15 @@
-import Register from "./pages/Register"
-import Login from "./pages/Login"
+import LoginRegister from "./Components/LoginRegister"
+import "./Styles/LoginRegister.css"
+
 function App() {
+  
+
   return (
     <div>
-      <Register></Register>
-      <Login></Login>
+      <LoginRegister></LoginRegister>
     </div>
   )
+    
 }
 
 export default App

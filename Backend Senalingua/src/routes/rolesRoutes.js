@@ -28,10 +28,10 @@ function VerificarToken(req,res,next){
     )
 }
 
-rutaRoles.post("/registrarComida",VerificarToken, roles.GuardarRol)
-rutaRoles.get("/verComida",VerificarToken,roles.VerRol)
-rutaRoles.get("/buscarComida/:id",VerificarToken,roles.BuscarId)
-rutaRoles.put("/editarComida/:id",VerificarToken,roles.ActualizarRol)
-rutaRoles.delete("/eliminarComida/:id",VerificarToken,roles.EliminarRol)
+rutaRoles.post("/registrarRoles",VerificarToken, roles.GuardarRol)
+rutaRoles.get("/verRoles",roles.VerRol)
+rutaRoles.get("/buscarRoles/:id",VerificarToken,roles.BuscarId)
+rutaRoles.put("/editarRoles/:id",VerificarToken,roles.ActualizarRol)
+rutaRoles.delete("/eliminarRoles/:id",VerificarToken,roles.EliminarRol)
 
 module.exports = rutaRoles

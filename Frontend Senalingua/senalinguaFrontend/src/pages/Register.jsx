@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react"
+import { alertaError, alertaExito } from "../Components/Alerta"
 
 export default function Register() {
     const [nombre, setNombre] = useState("")
@@ -9,45 +10,41 @@ export default function Register() {
     const [fecha_registro, setFecha_registro] = useState("")
     const [roles, setRoles] = useState([])
     const [cargandoRoles, setCargandoRoles] = useState(true)
-    const [error, setError] = useState("")
     const [cargado, setCargado] = useState(false)
-    const [mensaje, setMensaje] = useState("")
 
     useEffect(() => {
         const obtenerRoles = async () => {
             try {
-                const token = localStorage.getItem("token")
-                const headers = {}
-                if (token) {
-                    headers.Authorization = `Bearer ${token}`
-                }
-
-                const respuesta = await fetch("http://localhost:7000/roles/verComida", {
-                    headers
-                })
+                const respuesta = await fetch("http://localhost:7000/roles/verRoles")
                 const datos = await respuesta.json()
 
                 if (respuesta.ok && Array.isArray(datos.resultado)) {
                     setRoles(datos.resultado)
-                } else {
-                    setError(datos.mensaje || "No se pudieron cargar los roles")
                 }
             } catch {
-                setError("Error al cargar los roles desde el servidor")
+                alertaError(
+                    "Error al cargar roles",
+                    "No se pudieron cargar los roles desde el servidor"
+                )
             } finally {
                 setCargandoRoles(false)
             }
         }
-
         obtenerRoles()
     }, [])
 
     const manejarRegistro = async (e) => {
         e.preventDefault()
-        setMensaje("")
-        setError("")
-        setCargado(true)
 
+        if (!nombre || !apellidos || !correo || !contraseña || !id_rol) {
+            await alertaError(
+                "Campos incompletos",
+                "Por favor completa todos los campos obligatorios"
+            )
+            return
+        }
+
+        setCargado(true)
         try {
             const respuesta = await fetch("http://localhost:7000/usuario/registrarUsuario", {
                 method: "POST",
@@ -63,13 +60,18 @@ export default function Register() {
                     fecha_registro
                 })
             })
-
             const datos = await respuesta.json()
 
             if (!respuesta.ok) {
-                setError(datos.mensaje || "No se pudo completar el registro")
+                await alertaError(
+                    "No se pudo registrar",
+                    datos.mensaje || "Revisa los datos e inténtalo de nuevo"
+                )
             } else {
-                setMensaje(datos.mensaje || "Usuario registrado correctamente")
+                await alertaExito(
+                    "¡Registro exitoso!",
+                    datos.mensaje || "Usuario registrado correctamente"
+                )
                 setNombre("")
                 setApellidos("")
                 setCorreo("")
@@ -78,40 +80,50 @@ export default function Register() {
                 setFecha_registro("")
             }
         } catch {
-            setError("Error de conexión con el servidor")
+            await alertaError(
+                "Error de conexión",
+                "No fue posible comunicarse con el servidor"
+            )
         } finally {
             setCargado(false)
         }
     }
 
     return (
-        <form onSubmit={manejarRegistro}>
+        <form className="auth-form" onSubmit={manejarRegistro}>
+            <h2>Crear cuenta</h2>
+            <p className="auth-subtitle">Regístrate para comenzar en SeñaLingua</p>
+
             <input
+                className="auth-input"
                 type="text"
                 placeholder="Nombre"
                 value={nombre}
                 onChange={(e) => setNombre(e.target.value)}
             />
             <input
+                className="auth-input"
                 type="text"
                 placeholder="Apellidos"
                 value={apellidos}
                 onChange={(e) => setApellidos(e.target.value)}
             />
             <input
+                className="auth-input"
                 type="email"
                 placeholder="Correo"
                 value={correo}
                 onChange={(e) => setCorreo(e.target.value)}
             />
             <input
+                className="auth-input"
                 type="password"
                 placeholder="Contraseña"
                 value={contraseña}
                 onChange={(e) => setContraseña(e.target.value)}
             />
-
             <select
+                className="auth-select"
                 value={id_rol}
                 onChange={(e) => setId_rol(e.target.value)}
                 disabled={cargandoRoles}
@@ -125,19 +137,15 @@ export default function Register() {
                     </option>
                 ))}
             </select>
-
             <input
+                className="auth-input"
                 type="date"
                 value={fecha_registro}
                 onChange={(e) => setFecha_registro(e.target.value)}
             />
-
-            <button type="submit" disabled={cargado}>
+            <button className="auth-btn" type="submit" disabled={cargado}>
                 {cargado ? "Registrando..." : "Registrarse"}
             </button>
-
-            {error && <p>{error}</p>}
-            {mensaje && <p>{mensaje}</p>}
         </form>
     )
 }

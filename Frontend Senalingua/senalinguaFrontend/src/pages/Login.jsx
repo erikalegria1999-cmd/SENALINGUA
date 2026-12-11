@@ -1,16 +1,13 @@
 import { useState } from "react"
+import { alertaError, alertaExito } from "../Components/Alerta"
 
 export default function Login() {
     const [correo, setCorreo] = useState("")
     const [contraseña, setContraseña] = useState("")
-    const [error, setError] = useState("")
     const [cargado, setCargado] = useState(false)
-    const [mensaje, setMensaje] = useState("")
 
     const manejoLogin = async (e) => {
         e.preventDefault()
-        setError("")
-        setMensaje("")
         setCargado(true)
 
         try {
@@ -27,40 +24,51 @@ export default function Login() {
             if (respuesta.ok && datos.token) {
                 localStorage.setItem("token", datos.token)
                 localStorage.setItem("usuario", JSON.stringify(datos.usuario || correo))
-                setMensaje(datos.mensaje || "Inicio de sesión exitoso")
+                await alertaExito(
+                    "¡Bienvenido!",
+                    datos.mensaje || "Inicio de sesión exitoso"
+                )
                 setCorreo("")
                 setContraseña("")
             } else {
-                setError(datos.mensaje || "Credenciales inválidas")
+                await alertaError(
+                    "Error al iniciar sesión",
+                    datos.mensaje || "Credenciales inválidas"
+                )
             }
         } catch {
-            setError("Error de conexión con el servidor")
+            await alertaError(
+                "Error de conexión",
+                "No fue posible conectar con el servidor"
+            )
         } finally {
             setCargado(false)
         }
     }
 
     return (
-        <form onSubmit={manejoLogin}>
+        <form className="auth-form" onSubmit={manejoLogin}>
+            <h2>Iniciar sesión</h2>
+            <p className="auth-subtitle">Accede a tu cuenta de SeñaLingua</p>
+
             <input
+                className="auth-input"
                 type="email"
                 placeholder="Correo"
                 value={correo}
                 onChange={(e) => setCorreo(e.target.value)}
             />
             <input
+                className="auth-input"
                 type="password"
                 placeholder="Contraseña"
                 value={contraseña}
                 onChange={(e) => setContraseña(e.target.value)}
             />
 
-            <button type="submit" disabled={cargado}>
+            <button className="auth-btn" type="submit" disabled={cargado}>
                 {cargado ? "Ingresando..." : "Iniciar sesión"}
             </button>
-
-            {error && <p>{error}</p>}
-            {mensaje && <p>{mensaje}</p>}
         </form>
     )
 }
