@@ -6,8 +6,8 @@ require("dotenv").config()
 
 class AccesoControllers{
     RegistrarUsuario= async(req,res)=>{
-        const{nombre,apellido,correo,contraseña,id_rol,fecha_registro}=req.body
-        if(!nombre||!apellido||!correo||!contraseña||!id_rol||!fecha_registro){
+        const{nombre,apellido,correo,contraseña,genero,id_rol}=req.body
+        if(!nombre||!apellido||!correo||!contraseña||!id_rol||!genero){
             return res.json({
                 mensjae: "Todos los campos son obligatorios"
             })

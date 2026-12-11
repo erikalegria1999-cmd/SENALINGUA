@@ -3,49 +3,53 @@ const { DataTypes } = require("sequelize")
 
 const Usuarios = conexion.define(
     "usuarios",
-        {
-            idusuario: {
+    {
+        idusuario: {
             type: DataTypes.INTEGER.UNSIGNED,
             primaryKey: true,
             autoIncrement: true,
             allowNull: false,
-            },
-            correo: {
+        },
+        correo: {
             type: DataTypes.STRING(150),
             allowNull: false,
             unique: true,
-            },
-            id_rol: {
+        },
+        id_rol: {
             type: DataTypes.INTEGER.UNSIGNED,
             allowNull: false,
-            },
-            contraseña: {
+        },
+        contraseña: {
             type: DataTypes.STRING(255),
             allowNull: false,
-            },
-            nombre: {
+        },
+        nombre: {
             type: DataTypes.STRING(60),
             allowNull: false,
-            },
-            apellidos: {
+        },
+        apellidos: {
             type: DataTypes.STRING(60),
             allowNull: false,
-            },
-            fecha_registro: {
+        },
+        genero: {
+            type: DataTypes.ENUM("masculino", "femenino", "otro"),
+            allowNull: true
+        },
+        fecha_registro: {
             type: DataTypes.DATE,
             allowNull: false,
             defaultValue: DataTypes.NOW,
-            },
         },
-        {
-            tableName: "usuarios",
-            timestamps: false,
-        })
-        Usuarios.associate = (models) => {
-            Usuarios.belongsTo(models.roles, {
-                foreignKey: "id_rol",
-                as: "rol"
-            })
+    },
+    {
+        tableName: "usuarios",
+        timestamps: false,
+    })
+Usuarios.associate = (models) => {
+    Usuarios.belongsTo(models.roles, {
+        foreignKey: "id_rol",
+        as: "rol"
+    })
 }
 
 module.exports = Usuarios

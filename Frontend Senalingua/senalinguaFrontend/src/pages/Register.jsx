@@ -6,6 +6,7 @@ export default function Register() {
     const [apellidos, setApellidos] = useState("")
     const [correo, setCorreo] = useState("")
     const [contraseña, setContraseña] = useState("")
+    const [genero, setGenero] = useState("")
     const [id_rol, setId_rol] = useState("")
     const [fecha_registro, setFecha_registro] = useState("")
     const [roles, setRoles] = useState([])
@@ -36,7 +37,7 @@ export default function Register() {
     const manejarRegistro = async (e) => {
         e.preventDefault()
 
-        if (!nombre || !apellidos || !correo || !contraseña || !id_rol) {
+        if (!nombre || !apellidos || !correo || !contraseña || !genero || !id_rol) {
             await alertaError(
                 "Campos incompletos",
                 "Por favor completa todos los campos obligatorios"
@@ -56,6 +57,7 @@ export default function Register() {
                     apellidos,
                     correo,
                     contraseña,
+                    genero,
                     id_rol: Number(id_rol),
                     fecha_registro
                 })
@@ -76,6 +78,7 @@ export default function Register() {
                 setApellidos("")
                 setCorreo("")
                 setContraseña("")
+                setGenero("")
                 setId_rol("")
                 setFecha_registro("")
             }
@@ -124,6 +127,16 @@ export default function Register() {
             />
             <select
                 className="auth-select"
+                value={genero}
+                onChange={(e) => setGenero(e.target.value)}
+            >
+                <option value="">Selecciona tu género</option>
+                <option value="masculino">Masculino</option>
+                <option value="femenino">Femenino</option>
+                <option value="otro">Otro</option>
+            </select>
+            <select
+                className="auth-select"
                 value={id_rol}
                 onChange={(e) => setId_rol(e.target.value)}
                 disabled={cargandoRoles}
@@ -137,12 +150,7 @@ export default function Register() {
                     </option>
                 ))}
             </select>
-            <input
-                className="auth-input"
-                type="date"
-                value={fecha_registro}
-                onChange={(e) => setFecha_registro(e.target.value)}
-            />
+            
             <button className="auth-btn" type="submit" disabled={cargado}>
                 {cargado ? "Registrando..." : "Registrarse"}
             </button>
