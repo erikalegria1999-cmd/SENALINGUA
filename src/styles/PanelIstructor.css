@@ -1,0 +1,185 @@
+:root {
+  /* Tokens de la familia "auth pastel" de SeñaLingua */
+  --role-text-title: #2c554e;
+  --role-cta-green: #13ab5b;
+  --role-cta-warm: #dc8100;
+  --auth-text-soft: #507f71;
+  --auth-text-label: #469072;
+  --auth-surface: #fcfdfb;
+  --auth-input: #fdfefd;
+  --auth-border: #effef4;
+
+  /* Fondos suaves complementarios y estados */
+  --sl-page-bg: #f4faf7;
+  --sl-error: #dc2626;
+  --sl-success: #13ab5b;
+}
+
+body {
+  background-color: var(--sl-page-bg);
+  color: var(--role-text-title);
+  font-family: Arial, sans-serif;
+  margin: 0;
+}
+
+/* ================= MENU ================= */
+nav {
+  background-color: var(--auth-surface);
+  border-bottom: 2px solid var(--auth-border);
+  padding: 14px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 8px rgba(44, 85, 78, 0.06);
+}
+
+nav > div {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+nav > div > div {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+nav a {
+  color: var(--role-text-title);
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 20px;
+}
+
+nav span {
+  background-color: var(--sl-page-bg);
+  color: var(--role-text-title);
+  border: 1px solid var(--auth-text-label);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+nav button {
+  background-color: var(--sl-error);
+  color: #ffffff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+nav button:hover {
+  opacity: 0.9;
+}
+
+/* ================= CONTENEDORES Y TITULOS ================= */
+#root > div {
+  max-width: 950px;
+  margin: 25px auto;
+  padding: 24px;
+  background-color: var(--auth-surface);
+  border: 1px solid var(--auth-border);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(44, 85, 78, 0.05);
+}
+
+h1 {
+  color: var(--role-text-title);
+  font-size: 22px;
+  margin-bottom: 16px;
+  text-transform: capitalize;
+}
+
+/* ================= BOTONES Y FORMULARIOS ================= */
+/* 1. AGREGA ESTA REGLA NUEVA AQUÍ */
+#root > div > div:not(:has(input)) {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* 2. DEJA TODO LO DEMÁS IGUAL */
+#root > div div > button {
+  background-color: var(--role-cta-green);
+  color: #ffffff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-bottom: 15px;
+}
+
+#root > div div > button:hover {
+  opacity: 0.9;
+}
+
+#root > div div > input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  background-color: var(--auth-input);
+  border: 1px solid var(--auth-text-label);
+  color: var(--role-text-title);
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+#root > div div > input:focus {
+  outline: none;
+  border-color: var(--role-cta-green);
+}
+
+
+/* ================= TABLA ================= */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--auth-surface);
+  margin-top: 10px;
+}
+
+thead {
+  background-color: var(--role-text-title);
+  color: #ffffff;
+}
+
+th, td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--auth-border);
+  font-size: 14px;
+}
+
+tbody tr:hover {
+  background-color: var(--sl-page-bg);
+}
+
+td button {
+  border: none;
+  padding: 6px 12px;
+  border-radius: 5px;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Botón actualizar */
+td:nth-child(6) button {
+  background-color: var(--role-cta-warm);
+}
+
+/* Botón eliminar */
+td:nth-child(7) button {
+  background-color: var(--sl-error);
+}
+
+td button:hover {
+  opacity: 0.88;
+}
