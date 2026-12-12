@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis apuntes - SENALingua</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <main class="contenedor">
+        <span class="etiqueta">Práctica DOM</span>
+        <h1>Mis apuntes de inglés técnico</h1>
+        <p class="subtitulo">Escriba un término nuevo y guárdelo. Los apuntes quedan guardados en su navegador.</p>
+
+        <div class="fila">
+            <input id="entrada" type="text" placeholder="Por ejemplo: pull request">
+            <button id="botonAgregar" type="button">Agregar</button>
+        </div>
+
+        <p class="contador">Apuntes guardados: <span id="contador">0</span></p>
+        <ul id="listaApuntes"></ul>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="apuntes.js" defer></script>
+</body>
+</html>

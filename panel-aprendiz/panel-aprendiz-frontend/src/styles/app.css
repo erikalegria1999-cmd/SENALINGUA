@@ -1,0 +1,603 @@
+/* ═══════════════════════════════════════════
+   Estilos de SENALingua
+   Mismo look del proyecto original: fondo pastel,
+   tarjetas blancas redondeadas y botones con degradado verde
+   ═══════════════════════════════════════════ */
+
+/* ── Variables ── */
+:root {
+  --verde: #00c758;
+  --verde-medio: #00bb7f;
+  --verde-oscuro: #008138;
+  --verde-suave: #f0fdf4;
+  --verde-borde: #b9f8cf;
+  --azul-suave: #e0e7f6;
+  --amarillo-suave: #fefce8;
+  --texto: #111827;
+  --texto-suave: #4b5563;
+  --texto-tenue: #9ca3af;
+  --borde: #e5e7eb;
+  --gradiente-boton: linear-gradient(135deg, #00c758 0%, #00bb7f 52%, #00d3bd 100%);
+  --gradiente-texto: linear-gradient(120deg, #00c758 0%, #00bb7f 42%, #00d3bd 100%);
+  --sombra-tarjeta: 0 6px 28px rgba(0, 199, 88, 0.12);
+}
+
+/* ── Base ── */
+body {
+  margin: 0;
+  font-family: "Work Sans", Arial, sans-serif;
+  color: var(--texto);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--verde-suave);
+}
+
+h1, h2, h3 {
+  font-weight: 700;
+}
+
+/* Fondo pastel fijo detrás de toda la app */
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 55% 45% at 8% 12%, rgba(185, 248, 207, 0.6), transparent 68%),
+    radial-gradient(ellipse 50% 40% at 92% 18%, rgba(254, 240, 133, 0.45), transparent 65%),
+    radial-gradient(ellipse 45% 38% at 75% 88%, rgba(163, 185, 232, 0.4), transparent 62%),
+    linear-gradient(135deg, #fefce8 0%, #f0fdf4 50%, #e0e7f6 100%);
+}
+
+/* Texto con degradado verde (títulos principales) */
+.titulo-gradiente {
+  background: var(--gradiente-texto);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.texto-suave {
+  color: var(--texto-suave);
+}
+
+/* ── Cabecera ── */
+.global-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--verde-borde);
+}
+
+.header-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0.8rem 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.logo-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--texto);
+  text-decoration: none;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.logo-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--verde-suave);
+  border: 1px solid var(--verde-borde);
+  color: var(--verde-oscuro);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: monospace;
+  font-weight: 700;
+}
+
+.logo-accent {
+  color: var(--verde);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.nav-link {
+  color: var(--texto-suave);
+  text-decoration: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  font-weight: 500;
+}
+
+.nav-link:hover,
+.nav-link.activo {
+  background: var(--verde-suave);
+  color: var(--verde-oscuro);
+}
+
+.nombre-usuario {
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+  margin-right: 0.3rem;
+}
+
+/* ── Contenido y pie ── */
+.app-root {
+  flex: 1;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem;
+}
+
+.global-footer {
+  background: #ffffff;
+  border-top: 1px solid var(--verde-borde);
+  text-align: center;
+  padding: 1.5rem 1rem;
+  color: var(--texto-tenue);
+  font-size: 0.85rem;
+}
+
+.footer-brand {
+  display: block;
+  color: var(--verde);
+  font-family: monospace;
+  margin-bottom: 0.2rem;
+}
+
+/* ── Etiqueta tipo píldora (ej. "ADSO · TECHNICAL ENGLISH") ── */
+.badge-sena {
+  display: inline-block;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  background: var(--verde-suave);
+  border: 1px solid var(--verde-borde);
+  color: var(--verde-oscuro);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ── Botones ── */
+.btn-sena {
+  display: inline-block;
+  padding: 0.7rem 1.4rem;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.25s ease;
+}
+
+.btn-sena-primario {
+  background: var(--gradiente-boton);
+  color: #ffffff;
+  box-shadow: 0 4px 20px rgba(0, 199, 88, 0.25);
+}
+
+.btn-sena-primario:hover {
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.btn-sena-secundario {
+  background: #ffffff;
+  border-color: var(--borde);
+  color: var(--texto);
+}
+
+.btn-sena-secundario:hover {
+  border-color: var(--verde-borde);
+  color: var(--verde-oscuro);
+}
+
+.btn-sena-peligro {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #b91c1c;
+}
+
+.btn-ancho {
+  width: 100%;
+  text-align: center;
+}
+
+/* ── Tarjetas ── */
+.card-sena {
+  background: #ffffff;
+  border: 1px solid var(--borde);
+  border-radius: 20px;
+  box-shadow: var(--sombra-tarjeta);
+  padding: 1.75rem;
+}
+
+.card-sena-titulo {
+  font-size: 1.1rem;
+  margin: 0 0 0.3rem;
+}
+
+.card-sena-sub {
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.rejilla-dos {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.encabezado-seccion {
+  text-align: center;
+  margin-bottom: 1.75rem;
+}
+
+.encabezado-seccion h2 {
+  font-size: 1.9rem;
+  margin: 0.6rem 0 0;
+}
+
+/* ── Formularios de acceso (tarjeta centrada) ── */
+.auth-card {
+  background: #ffffff;
+  border: 1px solid var(--borde);
+  border-radius: 20px;
+  box-shadow: var(--sombra-tarjeta);
+  padding: 2.2rem 2rem;
+  max-width: 420px;
+  margin: 1rem auto;
+  text-align: center;
+}
+
+.auth-card h2 {
+  font-size: 1.9rem;
+  margin: 0.8rem 0 0.3rem;
+  background: var(--gradiente-texto);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.auth-card .subtitulo {
+  color: var(--texto-suave);
+  font-size: 0.92rem;
+  margin-bottom: 1.5rem;
+}
+
+.auth-card .formulario {
+  text-align: left;
+}
+
+.etiqueta-campo {
+  display: block;
+  text-align: left;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--verde-oscuro);
+  margin: 0.9rem 0 0.35rem;
+}
+
+/* ── Inicio ── */
+.inicio {
+  text-align: center;
+  max-width: 720px;
+  margin: 2rem auto;
+}
+
+.inicio h1 {
+  font-size: 2.8rem;
+  line-height: 1.15;
+  margin: 1rem 0;
+}
+
+.inicio p {
+  color: var(--texto-suave);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+/* ── Selección de rol ── */
+.roles-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.rol-card {
+  background: #ffffff;
+  border: 1px solid var(--borde);
+  border-radius: 20px;
+  box-shadow: var(--sombra-tarjeta);
+  padding: 1.75rem;
+  text-align: left;
+  transition: all 0.25s ease;
+}
+
+.rol-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--verde-borde);
+}
+
+.rol-avatar {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.rol-avatar.aprendiz {
+  background: #dcfce7;
+  border: 2px solid #86efac;
+}
+
+.rol-avatar.instructor {
+  background: #fef9c3;
+  border: 2px solid #fde047;
+}
+
+.rol-avatar img {
+  width: 58px;
+  height: 58px;
+}
+
+.rol-etiqueta {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  margin-bottom: 0.6rem;
+}
+
+.rol-etiqueta.aprendiz {
+  background: #dcfce7;
+  color: var(--verde-oscuro);
+}
+
+.rol-etiqueta.instructor {
+  background: #fef9c3;
+  color: #a16207;
+}
+
+.rol-card h3 {
+  font-size: 1.3rem;
+  margin: 0 0 0.4rem;
+}
+
+.rol-card p {
+  color: var(--texto-suave);
+  font-size: 0.92rem;
+  min-height: 3.2rem;
+}
+
+/* ── Encabezado de panel (saludo y avatar) ── */
+.encabezado-panel {
+  background: #ffffff;
+  border: 1px solid var(--borde);
+  border-radius: 20px;
+  box-shadow: var(--sombra-tarjeta);
+  padding: 1.5rem 1.75rem;
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.encabezado-panel h1 {
+  font-size: 1.9rem;
+  margin: 0.5rem 0 0.2rem;
+  background: var(--gradiente-texto);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #dcfce7;
+  color: var(--verde-oscuro);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.encabezado-panel .acciones {
+  margin-left: auto;
+}
+
+/* ── Estadísticas ── */
+.estadisticas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.estadistica {
+  background: #ffffff;
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+  box-shadow: var(--sombra-tarjeta);
+  padding: 1.1rem 1.25rem;
+  text-align: center;
+}
+
+.estadistica .icono {
+  color: var(--verde);
+  font-size: 1.2rem;
+}
+
+.estadistica .valor {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--verde-oscuro);
+}
+
+.estadistica .rotulo {
+  font-size: 0.72rem;
+  color: var(--texto-tenue);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ── Lecciones ── */
+.leccion-tarjeta {
+  background: #ffffff;
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+  box-shadow: var(--sombra-tarjeta);
+  padding: 1rem 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.leccion-tarjeta .modulo {
+  font-size: 0.78rem;
+  color: var(--texto-tenue);
+}
+
+.leccion-tarjeta .titulo {
+  font-weight: 600;
+  margin: 0.1rem 0 0.4rem;
+}
+
+.estado {
+  display: inline-block;
+  padding: 0.15rem 0.65rem;
+  border-radius: 999px;
+  background: #f3f4f6;
+  color: var(--texto-suave);
+  font-size: 0.78rem;
+}
+
+.estado.completada {
+  background: #dcfce7;
+  color: var(--verde-oscuro);
+}
+
+/* ── Preguntas (diagnóstico y lecciones) ── */
+.pregunta-caja {
+  background: #ffffff;
+  border: 1px solid var(--borde);
+  border-radius: 20px;
+  box-shadow: var(--sombra-tarjeta);
+  padding: 1.75rem;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.enunciado {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 0.8rem 0 1rem;
+}
+
+.opcion {
+  display: block;
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 0.7rem 1rem;
+  margin-bottom: 0.55rem;
+  cursor: pointer;
+}
+
+.opcion:hover {
+  border-color: var(--verde-borde);
+}
+
+.opcion.seleccionada {
+  border-color: var(--verde);
+  background: var(--verde-suave);
+}
+
+.barra-progreso {
+  max-width: 680px;
+  height: 8px;
+  margin: 0 auto 1.25rem;
+}
+
+.barra-progreso .progress-bar {
+  background: var(--gradiente-boton);
+}
+
+/* ── Tablas ── */
+.tabla-sena {
+  background: #ffffff;
+  border: 1px solid var(--borde);
+  border-radius: 20px;
+  box-shadow: var(--sombra-tarjeta);
+  overflow: hidden;
+}
+
+.tabla-sena th {
+  background: var(--verde-suave);
+  color: var(--verde-oscuro);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.tabla-sena td {
+  vertical-align: middle;
+}
+
+.codigo-aula {
+  font-family: monospace;
+  background: var(--verde-suave);
+  border: 1px solid var(--verde-borde);
+  color: var(--verde-oscuro);
+  border-radius: 8px;
+  padding: 0.15rem 0.55rem;
+  font-weight: 600;
+}
+
+/* ── Responsive ── */
+@media (max-width: 760px) {
+  .rejilla-dos,
+  .roles-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .inicio h1 {
+    font-size: 2.1rem;
+  }
+}
