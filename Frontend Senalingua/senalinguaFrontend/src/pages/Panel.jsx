@@ -17,12 +17,12 @@ function Panel() {
     if (usuarioGuardado) {
         try {
             const parsed = JSON.parse(usuarioGuardado)
-            if (typeof parsed === 'object' && parsed !== null) {
-                nombreUsuario = parsed.nombre || 'Aprendiz'
+            if (parsed && parsed.nombre) {
+                nombreUsuario = parsed.nombre
                 if (parsed.nivel_cefr) {
                     nivel = parsed.nivel_cefr
                 }
-            } else {
+            } else if (parsed) {
                 nombreUsuario = String(parsed)
             }
         } catch {
@@ -30,7 +30,7 @@ function Panel() {
         }
     }
 
-    const inicial = nombreUsuario.charAt(0).toUpperCase()
+    const inicial = nombreUsuario[0] ? nombreUsuario[0].toUpperCase() : 'A'
 
     async function consultar() {
         try {
@@ -44,12 +44,12 @@ function Panel() {
             if (datos.respuesta) {
                 setProgreso(datos.respuesta)
             } else {
-                Swal.fire({
-                    title: 'Error',
-                    text: datos.mensaje || 'No se pudo cargar el progreso',
-                    icon: 'error',
-                    confirmButtonText: 'Aceptar'
-                })
+                // Swal.fire({
+                //     title: 'Error',
+                //     text: datos.mensaje || 'No se pudo cargar el progreso',
+                //     icon: 'error',
+                //     confirmButtonText: 'Aceptar'
+                // })
             }
         } catch (error) {
             console.log('Error al consultar progreso:', error)
@@ -61,7 +61,7 @@ function Panel() {
     }, [])
 
     async function unirse() {
-        if (!codigo.trim()) {
+        if (codigo === '') {
             Swal.fire({
                 title: 'Atención',
                 text: 'Escriba el código del aula',
@@ -103,14 +103,19 @@ function Panel() {
     }
 
     function buscarResultado(idLeccion) {
-        return progreso.find((item) => item.leccion === idLeccion)
+        for (let i = 0; i < progreso.length; i++) {
+            if (progreso[i].leccion === idLeccion) {
+                return progreso[i]
+            }
+        }
+        return undefined
     }
 
     const completadas = lecciones.filter((leccion) => buscarResultado(leccion.id)).length
     const puntajeTotal = progreso.reduce((suma, item) => suma + (item.puntaje || 0), 0)
 
     return (
-        <div>
+        <div className="panelAprendiz-wrapper">
             <section className="encabezado-panel">
                 <span className="avatar">{inicial}</span>
                 <div>

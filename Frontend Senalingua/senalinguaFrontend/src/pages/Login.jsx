@@ -8,9 +8,7 @@ export default function Login() {
     const [cargado, setCargado] = useState(false)
     const navigate = useNavigate()
 
-    const manejoLogin = async (e) => {
-        e.preventDefault()
-
+    const manejoLogin = async () => {
         if (!correo || !contraseña) {
             await alertaError(
                 "Missing fields",
@@ -44,7 +42,10 @@ export default function Login() {
                 setCorreo("")
                 setContraseña("")
 
-                const rolTexto = datos.usuario && datos.usuario.rol ? String(datos.usuario.rol).toLowerCase() : ""
+                let rolTexto = ""
+                if (datos.usuario && datos.usuario.rol) {
+                    rolTexto = String(datos.usuario.rol).toLowerCase()
+                }
 
                 if (rolTexto.includes("instructor")) {
                     navigate("/panel-instructor")
@@ -69,7 +70,7 @@ export default function Login() {
     }
 
     return (
-        <form className="auth-form" onSubmit={manejoLogin}>
+        <div className="auth-form">
             <h2>Sign in</h2>
             <p className="auth-subtitle">Access your SeñaLingua account</p>
 
@@ -88,9 +89,14 @@ export default function Login() {
                 onChange={(e) => setContraseña(e.target.value)}
             />
 
-            <button className="auth-btn" type="submit" disabled={cargado}>
+            <button
+                className="auth-btn"
+                type="button"
+                disabled={cargado}
+                onClick={manejoLogin}
+            >
                 {cargado ? "Signing in..." : "Sign in"}
             </button>
-        </form>
+        </div>
     )
 }

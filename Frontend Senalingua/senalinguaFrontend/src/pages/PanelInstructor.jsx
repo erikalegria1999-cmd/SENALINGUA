@@ -22,25 +22,49 @@ export default function PanelInstructor() {
         }
 
         const userObj = JSON.parse(datosGuardados)
-        const rolUsuario = String(userObj.rol || "").toLowerCase()
+        let rolTexto = ""
+        if (userObj && userObj.rol) {
+            rolTexto = String(userObj.rol)
+        }
 
-        if (!rolUsuario.includes("instructor")) {
+        if (rolTexto !== "instructor" && rolTexto !== "Instructor") {
             navigate("/login")
             return
         }
 
         setUsuario(userObj)
-    }, [navigate])
+    }, [])
 
-    const cerrarSesion = () => {
+    function cerrarSesion() {
         localStorage.removeItem("token")
         localStorage.removeItem("usuario")
         navigate("/login")
     }
 
-    const nombreCompleto = usuario
-        ? usuario.nombre + " " + usuario.apellidos
-        : "Instructor"
+    let nombreCompleto = "Instructor"
+    let primerNombre = "Instructor"
+    let correoUsuario = ""
+
+    if (usuario) {
+        nombreCompleto = usuario.nombre + " " + usuario.apellidos
+        primerNombre = usuario.nombre
+        correoUsuario = usuario.correo
+    }
+
+    let clasePestanaAulas = "inst-tab"
+    if (pestana === "aulas") {
+        clasePestanaAulas = "inst-tab active"
+    }
+
+    let clasePestanaPersonas = "inst-tab"
+    if (pestana === "personas") {
+        clasePestanaPersonas = "inst-tab active"
+    }
+
+    let clasePestanaInvitaciones = "inst-tab"
+    if (pestana === "invitaciones") {
+        clasePestanaInvitaciones = "inst-tab active"
+    }
 
     return (
         <div className="inst-layout">
@@ -56,7 +80,7 @@ export default function PanelInstructor() {
                 <div className="inst-user-actions">
                     <div className="inst-user-info">
                         <div className="inst-user-name">{nombreCompleto}</div>
-                        <div className="inst-user-sub">{usuario ? usuario.correo : ""}</div>
+                        <div className="inst-user-sub">{correoUsuario}</div>
                     </div>
                     <button
                         type="button"
@@ -71,7 +95,7 @@ export default function PanelInstructor() {
             <main className="inst-main">
                 <section className="inst-hero">
                     <div>
-                        <h1>Welcome, {usuario ? usuario.nombre : "Instructor"}</h1>
+                        <h1>Welcome, {primerNombre}</h1>
                         <p>
                             The classroom is empty for now. Create your first class to get started.
                         </p>
@@ -99,21 +123,21 @@ export default function PanelInstructor() {
                 <nav className="inst-tabs">
                     <button
                         type="button"
-                        className={pestana === "aulas" ? "inst-tab active" : "inst-tab"}
+                        className={clasePestanaAulas}
                         onClick={() => setPestana("aulas")}
                     >
                         Classes
                     </button>
                     <button
                         type="button"
-                        className={pestana === "personas" ? "inst-tab active" : "inst-tab"}
+                        className={clasePestanaPersonas}
                         onClick={() => setPestana("personas")}
                     >
                         People
                     </button>
                     <button
                         type="button"
-                        className={pestana === "invitaciones" ? "inst-tab active" : "inst-tab"}
+                        className={clasePestanaInvitaciones}
                         onClick={() => setPestana("invitaciones")}
                     >
                         Email invitations

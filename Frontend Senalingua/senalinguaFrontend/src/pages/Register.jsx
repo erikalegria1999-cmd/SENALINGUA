@@ -34,9 +34,7 @@ export default function Register() {
         obtenerRoles()
     }, [])
 
-    const manejarRegistro = async (e) => {
-        e.preventDefault()
-
+    const manejarRegistro = async () => {
         if (!nombre || !apellidos || !correo || !contraseña || !genero || !id_rol) {
             await alertaError(
                 "Incomplete fields",
@@ -91,8 +89,18 @@ export default function Register() {
         }
     }
 
+    let textoOpcionRol = "Select a role"
+    if (cargandoRoles) {
+        textoOpcionRol = "Loading roles..."
+    }
+
+    let textoBoton = "Sign up"
+    if (cargado) {
+        textoBoton = "Signing up..."
+    }
+
     return (
-        <form className="auth-form" onSubmit={manejarRegistro}>
+        <div className="auth-form">
             <h2>Create account</h2>
             <p className="auth-subtitle">Sign up to get started on SeñaLingua</p>
 
@@ -140,9 +148,7 @@ export default function Register() {
                 onChange={(e) => setId_rol(e.target.value)}
                 disabled={cargandoRoles}
             >
-                <option value="">
-                    {cargandoRoles ? "Loading roles..." : "Select a role"}
-                </option>
+                <option value="">{textoOpcionRol}</option>
                 {roles.map((rol) => (
                     <option key={rol.idrol} value={rol.idrol}>
                         {rol.nombrerol}
@@ -150,9 +156,14 @@ export default function Register() {
                 ))}
             </select>
 
-            <button className="auth-btn" type="submit" disabled={cargado}>
-                {cargado ? "Signing up..." : "Sign up"}
+            <button
+                className="auth-btn"
+                type="button"
+                disabled={cargado}
+                onClick={manejarRegistro}
+            >
+                {textoBoton}
             </button>
-        </form>
+        </div>
     )
 }
