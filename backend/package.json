@@ -1,0 +1,19 @@
+{
+  "name": "senalingua-backend",
+  "version": "1.0.0",
+  "description": "SENALingua — API REST (Express): diagnóstico CEFR",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.3.0"
+  }
+}
