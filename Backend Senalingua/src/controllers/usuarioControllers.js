@@ -3,54 +3,54 @@ const bcrypt = require("bcrypt")
 
 class UsuarioControllers {
     GuardarUsuario = async (req, res) => {
-    try {
-        const { nombre, apellidos, correo, contraseña, genero, id_rol, fecha_registro } = req.body
+        try {
+            const { nombre, apellidos, correo, contraseña, genero, id_rol, fecha_registro } = req.body
 
-        if (!nombre || !apellidos || !correo || !contraseña || !id_rol || !genero) {
-            return res.status(400).json({
-                mensaje: "Todos los campos son obligatorios"
-            })
-        }
-
-        const existeCorreo = await Usuarios.findOne({ where: { correo } })
-        if (existeCorreo) {
-            return res.status(409).json({
-                mensaje: "El correo ya esta registrado"
-            })
-        }
-
-        const passwordEncriptada = await bcrypt.hash(contraseña, 10)
-        const generoNormalizado = String(genero).toLowerCase()
-
-        const resultado = await Usuarios.create({
-            nombre,
-            apellidos,
-            correo,
-            contraseña: passwordEncriptada,
-            id_rol,
-            genero: generoNormalizado,
-            fecha_registro: fecha_registro || new Date()
-        })
-
-        return res.status(201).json({
-            mensaje: "usuario registrado correctamente",
-            resultado: {
-                idusuario: resultado.idusuario,
-                nombre: resultado.nombre,
-                apellidos: resultado.apellidos,
-                correo: resultado.correo,
-                genero: resultado.genero,
-                id_rol: resultado.id_rol,
-                fecha_registro: resultado.fecha_registro
+            if (!nombre || !apellidos || !correo || !contraseña || !id_rol || !genero) {
+                return res.status(400).json({
+                    mensaje: "Todos los campos son obligatorios"
+                })
             }
-        })
-    } catch (error) {
-        return res.status(500).json({
-            mensaje: "Error al guardar usuario",
-            error: error.message
-        })
+
+            const existeCorreo = await Usuarios.findOne({ where: { correo } })
+            if (existeCorreo) {
+                return res.status(409).json({
+                    mensaje: "El correo ya esta registrado"
+                })
+            }
+
+            const passwordEncriptada = await bcrypt.hash(contraseña, 10)
+            const generoNormalizado = String(genero).toLowerCase()
+
+            const resultado = await Usuarios.create({
+                nombre,
+                apellidos,
+                correo,
+                contraseña: passwordEncriptada,
+                id_rol,
+                genero: generoNormalizado,
+                fecha_registro: fecha_registro || new Date()
+            })
+
+            return res.status(201).json({
+                mensaje: "usuario registrado correctamente",
+                resultado: {
+                    idusuario: resultado.idusuario,
+                    nombre: resultado.nombre,
+                    apellidos: resultado.apellidos,
+                    correo: resultado.correo,
+                    genero: resultado.genero,
+                    id_rol: resultado.id_rol,
+                    fecha_registro: resultado.fecha_registro
+                }
+            })
+        } catch (error) {
+            return res.status(500).json({
+                mensaje: "Error al guardar usuario",
+                error: error.message
+            })
+        }
     }
-}//guardarUsuario
 
     VerUsuario = async (req, res) => {
         try {
@@ -66,7 +66,7 @@ class UsuarioControllers {
                 error: error.message
             })
         }
-    }//verUsuario
+    }
 
     BuscarId = async (req, res) => {
         try {
@@ -88,12 +88,12 @@ class UsuarioControllers {
                 error: error.message
             })
         }
-    }//buscarId
+    }
 
     ActualizarUsuario = async (req, res) => {
         try {
             const { id } = req.params
-            const { nombre, apellidos, correo, contraseña,genero, id_rol } = req.body
+            const { nombre, apellidos, correo, contraseña, genero, id_rol } = req.body
             const buscar = await Usuarios.findByPk(id)
 
             if (!buscar) {
@@ -103,11 +103,11 @@ class UsuarioControllers {
             }
 
             const datosActualizados = {
-                nombre: nombre ?? buscar.nombre,
-                apellidos: apellidos ?? buscar.apellidos,
-                correo: correo ?? buscar.correo,
-                genero: genero?? buscar.genero,
-                id_rol: id_rol ?? buscar.id_rol,
+                nombre: nombre ? nombre : buscar.nombre,
+                apellidos: apellidos ? apellidos : buscar.apellidos,
+                correo: correo ? correo : buscar.correo,
+                genero: genero ? String(genero).toLowerCase() : buscar.genero,
+                id_rol: id_rol ? id_rol : buscar.id_rol,
                 contraseña: buscar.contraseña
             }
 
@@ -134,7 +134,7 @@ class UsuarioControllers {
                 error: error.message
             })
         }
-    }//actualizarUsuario
+    }
 
     EliminarUsuario = async (req, res) => {
         try {
@@ -157,7 +157,7 @@ class UsuarioControllers {
                 error: error.message
             })
         }
-    }//eliminarUsuario
+    }
 }
 
 module.exports = UsuarioControllers

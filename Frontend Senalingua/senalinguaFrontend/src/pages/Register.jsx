@@ -8,7 +8,6 @@ export default function Register() {
     const [contraseña, setContraseña] = useState("")
     const [genero, setGenero] = useState("")
     const [id_rol, setId_rol] = useState("")
-    const [fecha_registro, setFecha_registro] = useState("")
     const [roles, setRoles] = useState([])
     const [cargandoRoles, setCargandoRoles] = useState(true)
     const [cargado, setCargado] = useState(false)
@@ -19,13 +18,14 @@ export default function Register() {
                 const respuesta = await fetch("http://localhost:7000/roles/verRoles")
                 const datos = await respuesta.json()
 
-                if (respuesta.ok && Array.isArray(datos.resultado)) {
+                if (datos.resultado) {
                     setRoles(datos.resultado)
                 }
-            } catch {
+            } catch (error) {
+                console.log("Error cargando roles:", error)
                 alertaError(
-                    "Error al cargar roles",
-                    "No se pudieron cargar los roles desde el servidor"
+                    "Error loading roles",
+                    "Could not load roles from the server"
                 )
             } finally {
                 setCargandoRoles(false)
@@ -39,8 +39,8 @@ export default function Register() {
 
         if (!nombre || !apellidos || !correo || !contraseña || !genero || !id_rol) {
             await alertaError(
-                "Campos incompletos",
-                "Por favor completa todos los campos obligatorios"
+                "Incomplete fields",
+                "Please fill in all required fields"
             )
             return
         }
@@ -58,21 +58,15 @@ export default function Register() {
                     correo,
                     contraseña,
                     genero,
-                    id_rol: Number(id_rol),
-                    fecha_registro
+                    id_rol: Number(id_rol)
                 })
             })
             const datos = await respuesta.json()
 
-            if (!respuesta.ok) {
-                await alertaError(
-                    "No se pudo registrar",
-                    datos.mensaje || "Revisa los datos e inténtalo de nuevo"
-                )
-            } else {
+            if (respuesta.status === 201 || respuesta.status === 200) {
                 await alertaExito(
-                    "¡Registro exitoso!",
-                    datos.mensaje || "Usuario registrado correctamente"
+                    "Registration successful!",
+                    datos.mensaje || "User registered successfully"
                 )
                 setNombre("")
                 setApellidos("")
@@ -80,12 +74,17 @@ export default function Register() {
                 setContraseña("")
                 setGenero("")
                 setId_rol("")
-                setFecha_registro("")
+            } else {
+                await alertaError(
+                    "Registration failed",
+                    datos.mensaje || "Check your details and try again"
+                )
             }
-        } catch {
+        } catch (error) {
+            console.log("Error en registro:", error)
             await alertaError(
-                "Error de conexión",
-                "No fue posible comunicarse con el servidor"
+                "Connection error",
+                "Could not communicate with the server"
             )
         } finally {
             setCargado(false)
@@ -94,34 +93,34 @@ export default function Register() {
 
     return (
         <form className="auth-form" onSubmit={manejarRegistro}>
-            <h2>Crear cuenta</h2>
-            <p className="auth-subtitle">Regístrate para comenzar en SeñaLingua</p>
+            <h2>Create account</h2>
+            <p className="auth-subtitle">Sign up to get started on SeñaLingua</p>
 
             <input
                 className="auth-input"
                 type="text"
-                placeholder="Nombre"
+                placeholder="First name"
                 value={nombre}
                 onChange={(e) => setNombre(e.target.value)}
             />
             <input
                 className="auth-input"
                 type="text"
-                placeholder="Apellidos"
+                placeholder="Last name"
                 value={apellidos}
                 onChange={(e) => setApellidos(e.target.value)}
             />
             <input
                 className="auth-input"
                 type="email"
-                placeholder="Correo"
+                placeholder="Email"
                 value={correo}
                 onChange={(e) => setCorreo(e.target.value)}
             />
             <input
                 className="auth-input"
                 type="password"
-                placeholder="Contraseña"
+                placeholder="Password"
                 value={contraseña}
                 onChange={(e) => setContraseña(e.target.value)}
             />
@@ -130,10 +129,10 @@ export default function Register() {
                 value={genero}
                 onChange={(e) => setGenero(e.target.value)}
             >
-                <option value="">Selecciona tu género</option>
-                <option value="masculino">Masculino</option>
-                <option value="femenino">Femenino</option>
-                <option value="otro">Otro</option>
+                <option value="">Select your gender</option>
+                <option value="masculino">Male</option>
+                <option value="femenino">Female</option>
+                <option value="otro">Other</option>
             </select>
             <select
                 className="auth-select"
@@ -142,7 +141,7 @@ export default function Register() {
                 disabled={cargandoRoles}
             >
                 <option value="">
-                    {cargandoRoles ? "Cargando roles..." : "Selecciona un rol"}
+                    {cargandoRoles ? "Loading roles..." : "Select a role"}
                 </option>
                 {roles.map((rol) => (
                     <option key={rol.idrol} value={rol.idrol}>
@@ -150,9 +149,9 @@ export default function Register() {
                     </option>
                 ))}
             </select>
-            
+
             <button className="auth-btn" type="submit" disabled={cargado}>
-                {cargado ? "Registrando..." : "Registrarse"}
+                {cargado ? "Signing up..." : "Sign up"}
             </button>
         </form>
     )

@@ -1,83 +1,135 @@
 const Usuarios = require("../models/modelsUsuario")
+const Roles = require("../models/modalsRoles")
 
 const jwt = require("jsonwebtoken")
 const bcrypt = require("bcrypt")
 require("dotenv").config()
 
-class AccesoControllers{
-    RegistrarUsuario= async(req,res)=>{
-        const{nombre,apellido,correo,contraseña,genero,id_rol}=req.body
-        if(!nombre||!apellido||!correo||!contraseña||!id_rol||!genero){
-            return res.json({
-                mensjae: "Todos los campos son obligatorios"
-            })
-        }
-        const existeUsuario = await Usuarios.findOne({
-            where: { correo }
-        })
-        if (existeUsuario) {
-            return res.json({
-                mensaje: "El correo ya está registrado"
-            })
-        }
-        const passwordBcrypt = await bcrypt.hash(contraseña, 10)
-        const respuesta = await Usuarios.create({
-            nombre,
-            correo,
-            contraseña: passwordBcrypt
-        })
-        const token = jwt.sign({
-            id: respuesta.id,
-            correo: respuesta.correo
-        },
-        process.env.TOKEN_SECRETO,
-        {
-            expiresIn: process.env.EXPIRES_IN
-        })
-        return res.json({
-            mensaje: "Usuario registrado correctamente",
-            usuario: correo,
-            token
-        })
-    }//RegistrarUsuario
-    Inicio = async (req, res) => {
-        const { correo, contraseña } = req.body
-        if (!correo || !contraseña) {
-            return res.json({
-                mensaje: "Correo y contraseña obligatorios"
-            })
-        }
-        const datos = await Usuarios.findOne({
-            where: { correo }
-        })
-        if (!datos) {
-            return res.json({
-                mensaje: "Credenciales incorrectas"
-            })
-        }
-        const validarPassword = await bcrypt.compare(
-            contraseña,
-            datos.contraseña
-        )
-        if (!validarPassword) {
-            return res.json({
-                mensaje: "Credenciales incorrectas"
-            })
-        }
-        const token = jwt.sign({
-            id: datos.id,
-            correo: datos.correo
-        },
-        process.env.TOKEN_SECRETO,
-        {
-            expiresIn: process.env.EXPIRES_IN
-        })
+class AccesoControllers {
+    RegistrarUsuario = async (req, res) => {
+        try {
+            const { nombre, apellidos, correo, contraseña, genero, id_rol } = req.body
 
-        return res.json({
-            mensaje: "Inicio de sesión exitoso",
-            usuario: datos.correo,
-            token
-        })
-    }//inicio
+            if (!nombre || !apellidos || !correo || !contraseña || !genero || !id_rol) {
+                return res.status(400).json({
+                    mensaje: "Todos los campos son obligatorios"
+                })
+            }
+
+            const existeUsuario = await Usuarios.findOne({
+                where: { correo }
+            })
+
+            if (existeUsuario) {
+                return res.status(409).json({
+                    mensaje: "El correo ya está registrado"
+                })
+            }
+
+            const passwordBcrypt = await bcrypt.hash(contraseña, 10)
+            const generoMinuscula = String(genero).toLowerCase()
+
+            const respuesta = await Usuarios.create({
+                nombre,
+                apellidos,
+                correo,
+                contraseña: passwordBcrypt,
+                genero: generoMinuscula,
+                id_rol,
+                fecha_registro: new Date()
+            })
+
+            const idUsuario = respuesta.idusuario || respuesta.id
+
+            const token = jwt.sign(
+                {
+                    id: idUsuario,
+                    correo: respuesta.correo
+                },
+                process.env.TOKEN_SECRETO,
+                {
+                    expiresIn: process.env.EXPIRES_IN
+                }
+            )
+
+            return res.status(201).json({
+                mensaje: "Usuario registrado correctamente",
+                usuario: correo,
+                token
+            })
+        } catch (error) {
+            return res.status(500).json({
+                mensaje: "Error al registrar usuario",
+                error: error.message
+            })
+        }
+    }
+
+    Inicio = async (req, res) => {
+        try {
+            const { correo, contraseña } = req.body
+
+            if (!correo || !contraseña) {
+                return res.status(400).json({
+                    mensaje: "Correo y contraseña obligatorios"
+                })
+            }
+
+            const datos = await Usuarios.findOne({
+                where: { correo }
+            })
+
+            if (!datos) {
+                return res.status(401).json({
+                    mensaje: "Credenciales incorrectas"
+                })
+            }
+
+            const validarPassword = await bcrypt.compare(
+                contraseña,
+                datos.contraseña
+            )
+
+            if (!validarPassword) {
+                return res.status(401).json({
+                    mensaje: "Credenciales incorrectas"
+                })
+            }
+
+            const idUsuario = datos.idusuario || datos.id
+            const rolEncontrado = await Roles.findByPk(datos.id_rol)
+
+            const token = jwt.sign(
+                {
+                    id: idUsuario,
+                    correo: datos.correo,
+                    id_rol: datos.id_rol
+                },
+                process.env.TOKEN_SECRETO,
+                {
+                    expiresIn: process.env.EXPIRES_IN
+                }
+            )
+
+            return res.status(200).json({
+                mensaje: "Inicio de sesión exitoso",
+                usuario: {
+                    idusuario: idUsuario,
+                    nombre: datos.nombre,
+                    apellidos: datos.apellidos,
+                    correo: datos.correo,
+                    id_rol: datos.id_rol,
+                    rol: rolEncontrado ? rolEncontrado.nombrerol : ""
+                },
+                token
+            })
+        } catch (error) {
+            return res.status(500).json({
+                mensaje: "Error al iniciar sesión",
+                error: error.message
+            })
+        }
+    }
 }
+
 module.exports = AccesoControllers
